@@ -1,0 +1,35 @@
+def calcular_precio_final(categoria_prod, precio_base, categoria_objetivo, umbral_precio):
+    descuento = 0.15
+    if categoria_prod == categoria_objetivo and precio_base > umbral_precio:
+        precio_final = precio_base * (1 - descuento)
+    else:
+        precio_final = precio_base
+    return precio_final
+
+
+def main():
+    CATEGORIA_OBJETIVO = 'Plato Fuerte'
+    UMBRAL_PRECIO = 25000.0
+    menu_restaurante = [
+        ['Bandeja Paisa', 'Plato Fuerte', 32000.0],
+        ['Hamburguesa Especial', 'Plato Fuerte', 22000.0],
+        ['Sopa de Pollo', 'Sopas', 18000.0],
+        ['Lomo al Trapo', 'Plato Fuerte', 45000.0],
+        ['Jugo Natural', 'Bebidas', 8000.0],
+        ['Tarta de Queso', 'Postres', 12000.0],
+        ['Punta de Anca', 'Plato Fuerte', 38000.0]
+    ]
+
+    print('=' * 65)
+    print(' RESTAURANTE EL BUEN SABOR - INFORME DE PROMOCIONES')
+    print('=' * 65)
+
+    for producto in menu_restaurante:
+        nombre, categoria, precio_base = producto[0], producto[1], producto[2]
+        precio_final = calcular_precio_final(categoria, precio_base, CATEGORIA_OBJETIVO, UMBRAL_PRECIO)
+        aplico = ' (15% OFF)' if precio_final < precio_base else ''
+        print(f'{nombre:<22} | {categoria:<14} | ${precio_base:<9,.0f} | ${precio_final:<9,.0f}{aplico}')
+
+
+if __name__ == '__main__':
+    main()
